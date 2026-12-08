@@ -1,8 +1,12 @@
-/* 신용운 프로필 — 색은 원본 프로필 사진(하늘색 재킷 · 흰 배경 · 먹색)에서 가져왔다 */
+/* 신용운 프로필 — 진한 남색 바탕 · 코발트 · 노랑 (프로필 PPT 와 같은 톤). 제목은 기울인 당당해체
+   이름은 옛 그대로 두었다: --ink = 제목 글자색(밝음), --white = 바탕(어두움), --sky = 노랑 강조, --pop = 코발트 채움 */
+@font-face{font-family:'Dangdanghae';src:url('../assets/fonts/dangdanghae.woff2') format('woff2');font-weight:400 900;font-display:swap}
 :root{
-  --ink:#1b1d22; --ink-2:#2a2d34; --body:#444953; --mute:#7c8491;
-  --line:#e4e9f0; --tint:#f4f7fb; --white:#fff;
-  --blue:#2f74c0; --blue-d:#1f5a9c; --sky:#a9c9ef; --sky-l:#e6f0fb;
+  color-scheme:dark;
+  --ink:#f5f7fb; --ink-2:#dce1ea; --body:#b6becb; --mute:#7f899a;
+  --line:#252b39; --tint:#161b27; --white:#0b0e15; --panel:#161b27; --panel-2:#1e2433; --deep:#07090e;
+  --blue:#5b9bff; --blue-d:#1b54c7; --pop:#2466e8; --sky:#ffc93c; --sky-l:#16284d;
+  --hf:'Dangdanghae','Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;
   --r:18px; --pad:clamp(20px,5vw,56px);
   --ease:cubic-bezier(.22,.8,.26,1);
 }
@@ -259,3 +263,76 @@ button{cursor:pointer;border:0;background:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ===== 진한 톤 ===== */
+.btn--pri{background:var(--pop);box-shadow:0 10px 26px -10px rgba(36,102,232,.9)}
+.btn--line:hover{background:var(--sky);border-color:var(--sky);color:#0b0e15}
+.nav.is-solid{background:rgba(11,14,21,.88);box-shadow:0 1px 0 var(--line)}
+.nav__brand b{font-family:var(--hf);font-style:italic;font-weight:400;font-size:23px;letter-spacing:.04em}
+.nav__links a::after{background:var(--sky)}
+.nav__links a.is-on{color:var(--sky)}
+.nav__call{background:var(--pop);font-weight:700;font-style:italic}
+.nav__call:hover{background:var(--blue-d)}
+
+.hero{background:radial-gradient(900px 560px at 8% 0%,#14244a,transparent 70%),var(--white)}
+.hero__photo{width:min(44vw,600px)}
+.hero__photo img{object-position:50% 15%}
+.hero__photo::after{background:none}
+.hero__photo::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--sky);z-index:1}
+.hero__name .ko{font-family:var(--hf);font-style:italic;font-weight:400;letter-spacing:.02em}
+.hero__name .en{font-weight:800;font-style:italic;letter-spacing:.28em}
+.hero__name .en em{font-style:italic;font-weight:800;color:var(--sky)}
+.hero__quote,.closing{font-family:inherit;font-weight:800}
+.hero__stats b{font-weight:800;font-style:italic;color:var(--sky)}
+
+.marquee{background:var(--pop)}
+.marquee__track span{font-family:var(--hf);font-style:italic;font-weight:400;font-size:19px}
+
+.sec--tint{background:#0f131c}
+.sec__no{font-weight:800;font-style:italic}
+.sec__head h2,.contact h2,.sub,.career__col h3,.evblock h3,.form h3{font-family:var(--hf);font-style:italic;font-weight:400}
+.sec__head h2,.contact h2{font-size:clamp(34px,4.6vw,52px);letter-spacing:0}
+.sub{color:var(--sky);font-size:26px}
+.career__col h3,.form h3{font-size:23px}
+.evblock h3{color:var(--sky);font-size:24px}
+.evnote{color:var(--sky)}
+
+.lic li:hover{background:var(--panel-2);box-shadow:0 22px 44px -24px rgba(0,0,0,.8)}
+.lic em{font-weight:700}
+.split__photo img{border-radius:24px;object-position:50% 10%}
+.spec i{font-weight:800;font-style:italic}
+.career__col{background:var(--panel)}
+.career__col--now{background:var(--pop)}
+.career__col--now h3 span{background:var(--sky);color:#0b0e15}
+.career__col--now li{border-color:rgba(255,255,255,.24)}
+.teach li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.4l3 3 6-6.6' fill='none' stroke='%23ffc93c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.tabs button{background:var(--panel)}
+.tabs button[aria-selected=true],.chips button[aria-pressed=true]{background:var(--pop);border-color:var(--pop);color:#fff}
+.evpanel{background:var(--panel)}
+.evblock li{background:var(--panel-2)}
+.gal span{background:rgba(0,0,0,.7)}
+
+.sec--dark{background:var(--deep);color:var(--body)}
+.contact__phone{font-weight:800;font-style:italic}
+.contact__mail{border-bottom-color:rgba(255,201,60,.4)}
+.form{background:var(--panel)}
+.form input,.form select,.form textarea{background:#0f131c}
+.form input:focus,.form select:focus,.form textarea:focus{background:var(--white)}
+.foot{background:#05070a}
+.toast{background:var(--pop)}
+
+@media (max-width:1180px){
+  .nav__links{background:#0f131c;box-shadow:0 24px 40px -20px rgba(0,0,0,.8)}
+}
+@media (max-width:760px){
+  .hero__photo{width:100%}
+  .hero__photo::before{display:none}
+  .hero__photo::after{background:linear-gradient(0deg,var(--white) 0,transparent 40%)}
+  .split__photo img{border-radius:0}
+  .dock{background:rgba(11,14,21,.94)}
+  .dock a{background:var(--pop)}
+  .dock a.dock__sub{background:var(--panel-2)}
+}
+/* 밝은 사진 위에서도 메뉴 글자가 보이게 늘 어두운 띠를 깐다 */
+.nav{background:rgba(11,14,21,.86);backdrop-filter:saturate(1.4) blur(14px)}
+@media (max-width:760px){ .hero__photo{margin-top:68px} .hero__photo img{object-position:50% 6%} }
